@@ -7,11 +7,21 @@
 </head>
 <body>
 
-<form method="POST" action="/store">
+<form action="{{ route('students.store') }}" method="POST">
     @csrf
-    Name: <input type="text" name="student_name"><br>
-    Course: <input type="text" name="student_course"><br>
-    Marks: <input type="number" name="student_marks"><br>
+
+    <label>Name:</label>
+    <input type="text" name="name">
+    <br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email">
+    <br><br>
+
+    <label>Course:</label>
+    <input type="text" name="course">
+    <br><br>
+
     <button type="submit">Save</button>
 </form>
 

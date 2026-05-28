@@ -2,63 +2,71 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Student;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 
 class StudentController extends Controller
 {
-    public function create()
-{
-
-    return view('add');
-}
-public function store(Request $request)
-{
-    $validated = $request->validate([
-            'student_name'  => 'required|max:100',
-            'student_course'=> 'required|max:100',
-            'student_marks' => 'required|integer|min:0|max:100'
-        ]);
-        $student = new Student();
-        $student->name   = $request->student_name;
-        $student->course = $request->student_course;
-        $student->marks  = $request->student_marks;
-        $student->save();
-        return back()->with(['success' => 'Student created successfully!']);
-}
-public function index()
-{
-
-    $students = Student::get();
-    return view('index', compact('students'));
-}
-public function edit( $id)
-{  
-        $student = Student::find($id);
-        return view('edit',compact('student'));
-}
-public function update(Request $request, $id)
+    public function index()
     {
-        $student = Student::find($id);
-        $validated = $request->validate([
-            'student_name'  => 'required|max:100',
-            'student_course'=> 'required|max:100',
-            'student_marks' => 'required|integer|min:0|max:100'
-        ]);
-        $student->name   = $request->student_name;
-        $student->course = $request->student_course;
-        $student->marks  = $request->student_marks;
-        $student->save();
-        return back()->with(['success'=>'Student updated !']);
+        $students = Schema::hasTable('students') ? Student::all() : collect();
+
+        return view('index', compact('students'));
     }
-public function destroy($id)
+
+    public function create()
     {
-        $student = Student::find($id); 
-        // If student not found
-        if (!$student) {
-            return redirect('/')->with(['warning'=>'Student Not Found!']);
-        }
+        return view('add');
+    }
+
+    public function store(Request $request)
+    {
+    $request->validate([
+        'name' => 'required',
+        'email' => 'required|email',
+        'course' => 'required',
+    ]);
+
+    Student::create([
+        'name' => $request->name,
+        'email' => $request->email,
+        'course' => $request->course,
+    ]);
+
+    return redirect()->route('students.index')
+        ->with('success', 'Student added successfully.');
+    }
+
+    public function show(Student $student)
+    {
+        return view('index', ['students' => collect([$student])]);
+    }
+
+    public function edit(Student $student)
+    {
+        return view('edit', compact('student'));
+    }
+
+    public function update(Request $request, Student $student)
+    {
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email|unique:students,email,' . $student->id,
+            'course' => 'required',
+        ]);
+
+        $student->update($request->all());
+
+        return redirect()->route('students.index')
+            ->with('success', 'Student updated successfully.');
+    }
+
+    public function destroy(Student $student)
+    {
         $student->delete();
-        return redirect('/')->with(['success'=> 'Student deleted successfully!']);
+
+        return redirect()->route('students.index')
+            ->with('success', 'Student deleted successfully.');
     }
 }

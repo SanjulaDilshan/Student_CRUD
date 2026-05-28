@@ -1,19 +1,34 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Edit Student</title>
 </head>
 <body>
-    <form method="POST" action="/update/{{ $student->id }}">
+
+<h1>Edit Student</h1>
+
+<form action="{{ route('students.update', $student->id) }}" method="POST">
     @csrf
     @method('PUT')
-    Name: <input type="text" name="student_name" value="{{ $student->name }}"><br>
-    Course: <input type="text" name="student_course" value="{{ $student->course }}"><br>
-    Marks: <input type="number" name="student_marks" value="{{ $student->marks }}"><br>
+
+    <label>Name:</label>
+    <input type="text" name="name" value="{{ $student->name }}">
+    <br><br>
+
+    <label>Email:</label>
+    <input type="email" name="email" value="{{ $student->email }}">
+    <br><br>
+
+    <label>Course:</label>
+    <input type="text" name="course" value="{{ $student->course }}">
+    <br><br>
+
     <button type="submit">Update</button>
 </form>
+
+<br>
+
+<a href="{{ route('students.index') }}">Back</a>
 
 </body>
 </html>
