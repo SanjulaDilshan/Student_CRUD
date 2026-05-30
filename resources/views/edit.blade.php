@@ -1,34 +1,54 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Student</title>
-</head>
-<body>
+@extends('layout')
 
-<h1>Edit Student</h1>
+@section('content')
 
-<form action="{{ route('students.update', $student->id) }}" method="POST">
-    @csrf
-    @method('PUT')
+<div class="row justify-content-center">
+    <div class="col-md-7">
 
-    <label>Name:</label>
-    <input type="text" name="name" value="{{ $student->name }}">
-    <br><br>
+        <div class="card">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0">
+                    <i class="bi bi-pencil-square"></i> Edit Student
+                </h4>
+            </div>
 
-    <label>Email:</label>
-    <input type="email" name="email" value="{{ $student->email }}">
-    <br><br>
+            <div class="card-body">
 
-    <label>Course:</label>
-    <input type="text" name="course" value="{{ $student->course }}">
-    <br><br>
+                <form action="/students/{{ $student->id }}" method="POST">
+                    @csrf
+                    @method('PUT')
 
-    <button type="submit">Update</button>
-</form>
+                    <div class="mb-3">
+                        <label class="form-label">Student Name</label>
+                        <input type="text" name="name" class="form-control" value="{{ $student->name }}" required>
+                    </div>
 
-<br>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" name="email" class="form-control" value="{{ $student->email }}" required>
+                    </div>
 
-<a href="{{ route('students.index') }}">Back</a>
+                    <div class="mb-3">
+                        <label class="form-label">Course</label>
+                        <input type="text" name="course" class="form-control" value="{{ $student->course }}" required>
+                    </div>
 
-</body>
-</html>
+                    <div class="d-flex justify-content-between">
+                        <a href="/" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back
+                        </a>
+
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Update Student
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@endsection

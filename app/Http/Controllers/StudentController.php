@@ -2,16 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Student;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
+use App\Models\Student;
 
 class StudentController extends Controller
 {
     public function index()
     {
-        $students = Schema::hasTable('students') ? Student::all() : collect();
-
+        $students = Student::all();
         return view('index', compact('students'));
     }
 
@@ -22,51 +20,45 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
-    $request->validate([
-        'name' => 'required',
-        'email' => 'required|email',
-        'course' => 'required',
-    ]);
+        Student::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'course' => $request->course,
+        ]);
 
-    Student::create([
-        'name' => $request->name,
-        'email' => $request->email,
-        'course' => $request->course,
-    ]);
-
-    return redirect()->route('students.index')
-        ->with('success', 'Student added successfully.');
+        return redirect('/')->with('success', 'Student added successfully!');
     }
 
-    public function show(Student $student)
+    public function show($id)
     {
-        return view('index', ['students' => collect([$student])]);
+        $student = Student::findOrFail($id);
+        return view('show', compact('student'));
     }
 
-    public function edit(Student $student)
+    public function edit($id)
     {
+        $student = Student::findOrFail($id);
         return view('edit', compact('student'));
     }
 
-    public function update(Request $request, Student $student)
+    public function update(Request $request, $id)
     {
-        $request->validate([
-            'name' => 'required',
-            'email' => 'required|email|unique:students,email,' . $student->id,
-            'course' => 'required',
+        $student = Student::findOrFail($id);
+
+        $student->update([
+            'name' => $request->name,
+            'email' => $request->email,
+            'course' => $request->course,
         ]);
 
-        $student->update($request->all());
-
-        return redirect()->route('students.index')
-            ->with('success', 'Student updated successfully.');
+        return redirect('/')->with('success', 'Student updated successfully!');
     }
 
-    public function destroy(Student $student)
+    public function destroy($id)
     {
+        $student = Student::findOrFail($id);
         $student->delete();
 
-        return redirect()->route('students.index')
-            ->with('success', 'Student deleted successfully.');
+        return redirect('/')->with('success', 'Student deleted successfully!');
     }
 }
