@@ -2,52 +2,34 @@
 
 @section('content')
 
-<div class="row justify-content-center">
-    <div class="col-md-7">
+<div class="page-header">
+    <h1>Add Student</h1>
+</div>
 
-        <div class="card">
-            <div class="card-header bg-primary text-white">
-                <h4 class="mb-0">
-                    <i class="bi bi-person-plus-fill"></i> Add New Student
-                </h4>
-            </div>
+<div class="card">
+    <form action="/students" method="POST" onsubmit="return validateStudentForm()">
+        @csrf
 
-            <div class="card-body">
-
-                <form action="/students" method="POST">
-                    @csrf
-
-                    <div class="mb-3">
-                        <label class="form-label">Student Name</label>
-                        <input type="text" name="name" class="form-control" placeholder="Enter student name" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Email Address</label>
-                        <input type="email" name="email" class="form-control" placeholder="Enter email address" required>
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">Course</label>
-                        <input type="text" name="course" class="form-control" placeholder="Enter course name" required>
-                    </div>
-
-                    <div class="d-flex justify-content-between">
-                        <a href="/" class="btn btn-secondary">
-                            <i class="bi bi-arrow-left"></i> Back
-                        </a>
-
-                        <button type="submit" class="btn btn-success">
-                            <i class="bi bi-save"></i> Save Student
-                        </button>
-                    </div>
-
-                </form>
-
-            </div>
+        <div class="form-group">
+            <label for="name">Student Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter student name">
         </div>
 
-    </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="Enter email address">
+        </div>
+
+        <div class="form-group">
+            <label for="course">Course</label>
+            <input type="text" id="course" name="course" placeholder="Enter course name">
+        </div>
+
+        <div class="form-buttons">
+            <a href="/" class="btn btn-secondary">Back</a>
+            <button type="submit" class="btn btn-success">Save Student</button>
+        </div>
+    </form>
 </div>
 
 @endsection

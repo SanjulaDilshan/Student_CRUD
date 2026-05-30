@@ -2,29 +2,19 @@
 
 @section('content')
 
-<div class="row justify-content-center">
-    <div class="col-md-7">
+<div class="page-header">
+    <h1>Student Details</h1>
+</div>
 
-        <div class="card">
-            <div class="card-header bg-info text-white">
-                <h4 class="mb-0">
-                    <i class="bi bi-eye-fill"></i> Student Details
-                </h4>
-            </div>
+<div class="card">
+    <p><strong>ID:</strong> {{ $student->id }}</p>
+    <p><strong>Name:</strong> {{ $student->name }}</p>
+    <p><strong>Email:</strong> {{ $student->email }}</p>
+    <p><strong>Course:</strong> {{ $student->course }}</p>
 
-            <div class="card-body">
-                <p><strong>ID:</strong> {{ $student->id }}</p>
-                <p><strong>Name:</strong> {{ $student->name }}</p>
-                <p><strong>Email:</strong> {{ $student->email }}</p>
-                <p><strong>Course:</strong> {{ $student->course }}</p>
+    <br>
 
-                <a href="/" class="btn btn-secondary">
-                    <i class="bi bi-arrow-left"></i> Back
-                </a>
-            </div>
-        </div>
-
-    </div>
+    <a href="/" class="btn btn-secondary">Back</a>
 </div>
 
 @endsection
